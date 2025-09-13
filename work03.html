@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid Layout</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3 คอลัมน์ */
+      grid-auto-rows: 150px; /* ความสูงแถว */
+      gap: 10px;
+    }
+
+    .item1 { background: #ccff66; grid-column: span 3; }
+    .item2 { background: #ff9966; grid-column: span 3; grid-row: span 2; }
+    .item3 { background: #66e0e0; grid-row: span 5; }  /* ฟ้ายาวสุด */
+    .item4 { background: #ff66cc; grid-column: span 2; grid-row: span 2; }
+    .item5 { background: #ff3333; grid-column: span 2; }
+    .item6 { background: #3333cc; grid-column: 2; grid-row: 7; } /* น้ำเงินล่างกลาง */
+    .item7 { background: #00cc66; grid-column: 3; grid-row: 7; } /* เขียวล่างขวา */
+  </style>
+</head>
+<body>
+  <div class="grid-container">
+    <div class="item1"></div>
+    <div class="item2"></div>
+    <div class="item3"></div>
+    <div class="item4"></div>
+    <div class="item5"></div>
+    <div class="item6"></div>
+    <div class="item7"></div>
+  </div>
+</body>
+</html>

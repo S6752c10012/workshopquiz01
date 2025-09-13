@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Test Grid Layout</title>
+  <style>
+    body {
+      margin: 0;
+      background: #e9f0ff; /* สีกรอบด้านนอก */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      height: 100vh;
+      box-sizing: border-box;
+    }
+
+    .frame {
+      width: 300px;              /* ขนาดกรอบ */
+      background: #fff;
+      border: 2px solid #beddff;
+      border-radius: 4px;
+      padding: 6px;
+      box-sizing: border-box;
+      overflow-y: auto;          /* เลื่อนลงได้ */
+      height: 100%;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 100px;
+      gap: 6px;
+    }
+
+    .box { border-radius: 4px; }
+
+    /* สีตามภาพ */
+    .box1 { grid-column: 1 / 3; background: coral; }
+    .box2 { background: hotpink; }
+    .box3 { background: darkcyan; }
+    .box4 { background: mediumseagreen; }
+    .box5 { background: royalblue; }
+    .box6 { grid-column: 1 / 3; background: red; }
+    .box7 { grid-column: 1 / 3; background: cyan; }
+    .box8 { grid-column: 1 / 3; background: chocolate; }
+    .box9 { grid-column: 1 / 3; background: blueviolet; height: 50px; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="grid">
+      <div class="box box1"></div>
+      <div class="box box2"></div>
+      <div class="box box3"></div>
+      <div class="box box4"></div>
+      <div class="box box5"></div>
+      <div class="box box6"></div>
+      <div class="box box7"></div>
+      <div class="box box8"></div>
+      <div class="box box9"></div>
+    </div>
+  </div>
+</body>
+</html>

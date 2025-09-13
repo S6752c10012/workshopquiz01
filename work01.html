@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- testgrid01.html
+     Grid layout that matches the provided image.
+     Open this file in a browser to view. Adjust sizes/colors as needed.
+-->
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Test Grid</title>
+  <style>
+    :root{
+      --gap: 6px; /* ลดช่องว่าง */
+      --left-width: 200px;
+      --header-height: 48px;
+      --footer-height: 76px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background:#e9f0ff; /* page background like frame */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:8px; /* ลด padding */
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .frame{
+      width:870px;
+      background: #ffffff;
+      border: 2px solid #beddff; /* ลดความหนาของกรอบ */
+      padding:4px;
+      box-sizing:border-box;
+      border-radius:4px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: var(--left-width) 1fr;
+      grid-template-rows: var(--header-height) auto auto var(--footer-height);
+      grid-template-areas:
+        "header header"
+        "left right-top"
+        "left right-middle"
+        "left right-bottom";
+      gap: var(--gap);
+      height:600px;
+    }
+
+    .box{border-radius:4px;}
+
+    .header{grid-area:header; background:#ff3b3b;}
+    .left{grid-area:left; background:#d9ff86;}
+
+    .right-top{grid-area:right-top; background:#fa9b63;}
+
+    .right-middle{grid-area:right-middle; display:grid; grid-template-columns:1fr 1fr 1fr; gap:var(--gap);}
+    .middle1{background:#62e9e6;}
+    .middle2{background:#4a10ff;}
+    .middle3{background:#00b86a;}
+
+    .right-bottom{grid-area:right-bottom; background:#ff76c6;}
+
+    /* responsive tweaks */
+    @media (max-width:900px){
+      .frame{width:100%;}
+      .grid{grid-template-columns:150px 1fr; height:720px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="grid">
+      <div class="header box"></div>
+      <div class="left box"></div>
+      <div class="right-top box"></div>
+      <div class="right-middle">
+        <div class="middle1 box"></div>
+        <div class="middle2 box"></div>
+        <div class="middle3 box"></div>
+      </div>
+      <div class="right-bottom box"></div>
+    </div>
+  </div>
+</body>
+</html>
